@@ -1,0 +1,331 @@
+.container{ 
+display:flex; 
+align-items:flex-end; 
+height:300px; 
+} 
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f5f6fa;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* =========================
+   CABEÇALHO
+   MOBILE FIRST
+========================= */
+
+header {
+  background: #111827;
+  color: white;
+  padding: 1rem;
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  /* Flexbox */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.menu {
+  list-style: none;
+
+  /* Flexbox */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.menu a {
+  color: white;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: #38bdf8;
+}
+
+
+/* =========================
+   BANNER
+========================= */
+
+.banner {
+  min-height: 320px;
+  padding: 3rem 1.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: white;
+
+  background:
+    linear-gradient(
+      rgba(15, 23, 42, 0.75),
+      rgba(15, 23, 42, 0.75)
+    ),
+    linear-gradient(135deg, #0ea5e9, #6366f1);
+}
+
+.banner-content {
+  max-width: 700px;
+}
+
+.banner h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.banner p {
+  margin-bottom: 1.5rem;
+  color: #e2e8f0;
+}
+
+.btn {
+  display: inline-block;
+
+  background: #38bdf8;
+  color: #0f172a;
+
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.btn:hover {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   SEÇÃO DE PRODUTOS
+========================= */
+
+.produtos {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.produtos h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+
+/*
+  MOBILE
+  1 coluna
+*/
+
+.grid-produtos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+
+/* Card */
+
+.produto {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.produto:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.produto-imagem {
+  height: 200px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e0f2fe;
+
+  font-size: 4rem;
+}
+
+.produto-info {
+  padding: 1.2rem;
+}
+
+.produto h3 {
+  margin-bottom: 0.5rem;
+}
+
+.produto p {
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+.preco {
+  color: #0284c7;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+footer {
+  background: #111827;
+  color: white;
+  padding: 2rem 1rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer-info h3 {
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+}
+
+.footer-info p {
+  color: #cbd5e1;
+}
+
+.copyright {
+  border-top: 1px solid #334155;
+  padding-top: 1rem;
+
+  text-align: center;
+  color: #94a3b8;
+}
+
+
+/* =========================
+   TABLETS
+   768px+
+   
+   2 COLUNAS
+========================= */
+
+@media (min-width: 768px) {
+
+  /* Cabeçalho */
+
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+
+  /* Banner */
+
+  .banner h1 {
+    font-size: 2.8rem;
+  }
+
+
+  /* Produtos */
+
+  .grid-produtos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  /* Rodapé */
+
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+
+/* =========================
+   DESKTOP
+   1024px+
+   
+   4 COLUNAS
+========================= */
+
+@media (min-width: 1024px) {
+
+  .grid-produtos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .produtos {
+    padding: 4rem 1rem;
+  }
+
+  .banner {
+    min-height: 420px;
+  }
+
+  .banner h1 {
+    font-size: 3.5rem;
+  }
+}
